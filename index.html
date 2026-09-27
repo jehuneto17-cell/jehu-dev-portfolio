@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEHU Dev — Jehu Neto</title>
+<meta name="description" content="Portfólio de Jehu Neto (JEHU Dev): sites, sistemas e aplicativos sob medida para empresas e pequenos negócios.">
+<meta name="theme-color" content="#15161A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JEHU Dev — Jehu Neto">
+<meta property="og:description" content="Portfólio de Jehu Neto: sites, sistemas e aplicativos sob medida para empresas e pequenos negócios.">
+<meta property="og:image" content="images/jehu.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F2EA; --surface:#FFFFFF; --surface-2:#FBF8F1; --border:#E2DDCE;
+    --text:#181712; --text-dim:#5E594E; --accent:#9C6B24; --accent-ink:#FFFFFF;
+    --ok:#2E7B62; --grid-line: rgba(24,23,18,0.055); --shadow: rgba(24,23,18,0.10);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#15161A; --surface:#1C1E24; --surface-2:#20222A; --border:#2B2D35;
+      --text:#EEEDE8; --text-dim:#9C9C9E; --accent:#D6A253; --accent-ink:#15161A;
+      --ok:#5FBBA0; --grid-line: rgba(255,255,255,0.055); --shadow: rgba(0,0,0,0.45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#15161A; --surface:#1C1E24; --surface-2:#20222A; --border:#2B2D35;
+    --text:#EEEDE8; --text-dim:#9C9C9E; --accent:#D6A253; --accent-ink:#15161A;
+    --ok:#5FBBA0; --grid-line: rgba(255,255,255,0.055); --shadow: rgba(0,0,0,0.45);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top:84px;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{
+    margin:0; background-color:var(--bg); color:var(--text);
+    font-family:"Public Sans", -apple-system, sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  img{max-width:100%; display:block;}
+  h1,h2,h3{font-family:"Unbounded", "Public Sans", sans-serif; text-wrap:balance; margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace;}
+  .wrap{max-width:1180px; margin:0 auto; padding-inline:24px;}
+  @media (max-width:480px){ .wrap{padding-inline:16px;} }
+
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace; font-size:.78rem; font-weight:600;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+    display:flex; align-items:center; gap:.55em;
+  }
+  .eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none;}
+
+  /* NAV */
+  .nav{
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:40;
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:14px;}
+  .brand{font-family:"Unbounded",sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:.01em; text-decoration:none; white-space:nowrap;}
+  .brand span{color:var(--accent);}
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0; font-size:.92rem; font-weight:500;}
+  .nav-links a{text-decoration:none; color:var(--text-dim); transition:color .15s ease;}
+  .nav-links a:hover{color:var(--text);}
+  @media (max-width:860px){ .nav-links{display:none;} }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; cursor:pointer;
+    font-family:"Public Sans",sans-serif; font-weight:700; font-size:.92rem;
+    padding:12px 22px; border-radius:2px; text-decoration:none; white-space:nowrap;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  }
+  @media (prefers-reduced-motion: reduce){ .btn{transition:none;} }
+  .btn-primary{background:var(--accent); color:var(--accent-ink);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px -10px var(--shadow);}
+  .btn-ghost{background:transparent; border-color:var(--border); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+  .btn-sm{padding:9px 16px; font-size:.85rem;}
+  .btn[disabled]{opacity:.5; cursor:not-allowed; pointer-events:none;}
+
+  /* HERO */
+  .hero{padding-block:64px 96px; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr; gap:40px;} }
+  .hero h1{font-size:clamp(2.6rem, 4.6vw + 1rem, 4.6rem); font-weight:900; line-height:.98; margin-block:18px 6px; letter-spacing:-.01em;}
+  .hero .role{font-family:"IBM Plex Mono",monospace; font-size:1.05rem; font-weight:600; color:var(--accent); margin-bottom:20px; display:block;}
+  .hero p.lede{font-size:1.15rem; line-height:1.6; color:var(--text-dim); max-width:52ch;}
+  .hero-cta{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+
+  .hero-photo-wrap{position:relative; justify-self:center; width:min(100%, 380px);}
+  .hero-photo-frame{
+    position:relative; border-radius:6px; overflow:hidden; border:1px solid var(--border);
+    background:var(--surface-2); aspect-ratio:4/4.6;
+    box-shadow:0 30px 60px -30px var(--shadow);
+  }
+  .hero-photo-frame img{width:100%; height:100%; object-fit:cover; object-position:top center;}
+  .hero-photo-frame::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--bg) 70%, transparent) 100%);
+  }
+  .hero-photo-backer{
+    position:absolute; inset:18px -18px -18px 18px; border:2px solid var(--accent);
+    border-radius:6px; z-index:-1;
+  }
+  .hero-photo-tag{
+    position:absolute; left:14px; bottom:14px; z-index:2;
+    background:color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter:blur(6px);
+    border:1px solid var(--border); border-radius:3px; padding:8px 12px;
+    font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--text);
+  }
+  .hero-photo-tag b{color:var(--ok);}
+
+  /* SECTION */
+  .section{padding-block:88px;}
+  .section-head{max-width:60ch; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.7rem, 2.4vw + 1rem, 2.5rem); font-weight:700; margin-top:12px;}
+  .section-head p{color:var(--text-dim); margin-top:14px; font-size:1.02rem; line-height:1.6;}
+  .section-alt{background:var(--surface-2); border-block:1px solid var(--border);}
+
+  /* PROJECTS */
+  .projects-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media (max-width:820px){ .projects-grid{grid-template-columns:1fr;} }
+  .project-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:6px; overflow:hidden;
+    display:flex; flex-direction:column; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .project-card:hover{transform:translateY(-4px); box-shadow:0 24px 46px -28px var(--shadow); border-color:color-mix(in srgb, var(--accent) 45%, var(--border));}
+  @media (prefers-reduced-motion: reduce){ .project-card{transition:none;} .project-card:hover{transform:none;} }
+  .browser-chrome{
+    display:flex; align-items:center; gap:8px; padding:9px 12px; background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+  }
+  .browser-dot{width:8px; height:8px; border-radius:50%; background:var(--border);}
+  .browser-url{
+    font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--text-dim);
+    margin-left:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .project-media{aspect-ratio:16/10.4; overflow:hidden; background:var(--surface-2);}
+  .project-media img{width:100%; height:100%; object-fit:cover; object-position:top;}
+  .project-body{padding:26px 26px 24px; display:flex; flex-direction:column; gap:14px; flex:1;}
+  .project-type{font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  .project-body h3{font-size:1.4rem; font-weight:700;}
+  .project-body p.desc{color:var(--text-dim); font-size:.96rem; line-height:1.6;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:"IBM Plex Mono",monospace; font-size:.72rem; font-weight:500; color:var(--text-dim);
+    border:1px solid var(--border); border-radius:3px; padding:4px 9px; white-space:nowrap;
+  }
+  .project-foot{
+    margin-top:auto; padding-top:16px; border-top:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .piece-badges{display:flex; gap:6px; flex-wrap:wrap;}
+  .piece{font-size:.72rem; color:var(--text-dim); background:var(--surface-2); border:1px solid var(--border); border-radius:3px; padding:3px 8px;}
+  .project-link{font-weight:700; font-size:.88rem; text-decoration:none; color:var(--accent); white-space:nowrap;}
+  .project-link:hover{text-decoration:underline;}
+  .muted-state{font-size:.82rem; color:var(--text-dim); font-family:"IBM Plex Mono",monospace;}
+
+  /* SERVICES */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:900px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:26px 24px;}
+  .service-num{font-family:"IBM Plex Mono",monospace; color:var(--accent); font-size:.8rem; font-weight:600;}
+  .service-card h3{font-size:1.12rem; margin-top:10px; font-weight:700;}
+  .service-card p{color:var(--text-dim); font-size:.92rem; margin-top:10px; line-height:1.55;}
+
+  /* PROCESS */
+  .process-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:760px){ .process-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .process-grid{grid-template-columns:1fr;} }
+  .process-step{border:1px solid var(--border); border-radius:6px; padding:22px; background:var(--surface);}
+  .process-step .num{font-family:"Unbounded",sans-serif; font-size:1.6rem; font-weight:900; color:var(--border);}
+  .process-step h3{font-size:1rem; font-weight:700; margin-top:8px;}
+
+  /* TECH */
+  .tech-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  @media (max-width:760px){ .tech-groups{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .tech-groups{grid-template-columns:1fr;} }
+  .tech-group h3{font-family:"IBM Plex Mono",monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); font-weight:600; margin-bottom:12px;}
+  .tech-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .tech-chip{font-family:"IBM Plex Mono",monospace; font-size:.8rem; background:var(--surface); border:1px solid var(--border); border-radius:3px; padding:6px 11px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:start;}
+  @media (max-width:820px){ .about-grid{grid-template-columns:1fr;} }
+  .about-points{display:flex; flex-direction:column; gap:16px;}
+  .about-point{display:flex; gap:12px; align-items:flex-start;}
+  .about-point .dot{width:6px; height:6px; margin-top:9px; border-radius:50%; background:var(--accent); flex:none;}
+  .about-point p{font-size:.98rem; color:var(--text-dim); line-height:1.55;}
+  .about-lede{font-size:1.2rem; line-height:1.6;}
+  .about-lede b{color:var(--text); font-weight:700;}
+
+  /* CONTACT */
+  .contact-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:clamp(28px,5vw,56px); text-align:center; display:flex; flex-direction:column; align-items:center; gap:22px;
+  }
+  .contact-card h2{font-size:clamp(1.8rem,3vw + 1rem,2.8rem); max-width:20ch;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:12px; justify-content:center;}
+  .contact-chip{
+    display:flex; align-items:center; gap:10px; border:1px solid var(--border); border-radius:4px;
+    padding:11px 16px; font-family:"IBM Plex Mono",monospace; font-size:.85rem; background:var(--surface-2);
+    text-decoration:none; color:var(--text); cursor:pointer; transition:border-color .15s ease;
+  }
+  .contact-chip:hover{border-color:var(--accent);}
+  .contact-chip .label{color:var(--text-dim); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em;}
+
+  /* FOOTER */
+  .footer{border-top:1px solid var(--border); padding-block:36px; margin-top:40px;}
+  .footer-inner{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between;}
+  .footer-nav{display:flex; gap:20px; flex-wrap:wrap; list-style:none; margin:0; padding:0; font-size:.85rem; color:var(--text-dim);}
+  .footer-nav a{text-decoration:none;}
+  .footer-nav a:hover{color:var(--text);}
+  .footer-legal{font-size:.78rem; color:var(--text-dim); font-family:"IBM Plex Mono",monospace;}
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid var(--border);}
+  .footer-brand{font-family:"Unbounded",sans-serif; font-weight:700; font-size:1.3rem;}
+  .footer-role{color:var(--text-dim); font-size:.9rem; margin-top:4px;}
+
+  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+  .hero-grid > *{animation:rise .6s ease both;}
+  .hero-grid > *:nth-child(2){animation-delay:.08s;}
+  @media (prefers-reduced-motion: reduce){ .hero-grid > *{animation:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">JEHU<span> Dev</span></a>
+    <ul class="nav-links">
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#processo">Como funciona</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="#contato">Falar agora</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Disponível para novos projetos</p>
+        <h1>Jehu Neto</h1>
+        <span class="role">Desenvolvedor Web &amp; Mobile</span>
+        <p class="lede">Crio sites, sistemas e aplicativos sob medida para empresas e pequenos negócios — do primeiro código ao app no ar, sozinho: interface, banco de dados, pagamento e o que mais o projeto precisar.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contato">Quero criar meu projeto</a>
+          <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-backer" aria-hidden="true"></div>
+        <div class="hero-photo-frame">
+          <img src="images/jehu.png" alt="Jehu Neto, desenvolvedor web e mobile" />
+        </div>
+        <div class="hero-photo-tag mono">produtos_no_ar: <b>4</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Projetos</p>
+        <h2>Sistemas reais, no ar, atendendo negócio de verdade</h2>
+        <p>Cada projeto abaixo é um sistema completo — não uma página só. Loja, painel de quem vende e app de quem compra, todos conversando com o mesmo banco de dados.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <div class="browser-chrome"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">nova-era-tintas-web.vercel.app</span></div>
+          <div class="project-media"><img src="images/nova-era-tintas.jpg" alt="Tela da loja virtual Nova Era Tintas" loading="lazy"></div>
+          <div class="project-body">
+            <span class="project-type">Loja virtual</span>
+            <h3>Nova Era Tintas</h3>
+            <p class="desc">Loja virtual de tintas, pincéis, rolos e primers. Sem gateway de pagamento: o cliente paga por PIX e envia o comprovante, a loja confere e aprova — pedidos também podem entrar em negociação de itens e frete pelo WhatsApp.</p>
+            <div class="tag-row">
+              <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Firebase</span><span class="tag">Firestore</span><span class="tag">Expo</span>
+            </div>
+            <div class="project-foot">
+              <div class="piece-badges"><span class="piece">Web</span><span class="piece">Mobile</span><span class="piece">Admin</span><span class="piece">Landing</span></div>
+              <a class="project-link" href="https://nova-era-tintas-web.vercel.app" target="_blank" rel="noopener">Ver projeto →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="browser-chrome"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">emporio-coisas-de-minas.vercel.app</span></div>
+          <div class="project-media"><img src="images/emporio.jpg" alt="Tela do app Empório Coisas de Minas" loading="lazy"></div>
+          <div class="project-body">
+            <span class="project-type">Marketplace regional</span>
+            <h3>Empório Coisas de Minas</h3>
+            <p class="desc">Marketplace de produtos artesanais da Serra da Canastra — queijos, doces, conservas, pães e bebidas de vários produtores num catálogo só, com pedido e pagamento (PIX) dentro do próprio app.</p>
+            <div class="tag-row">
+              <span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">React Native Web</span><span class="tag">Firebase</span>
+            </div>
+            <div class="project-foot">
+              <div class="piece-badges"><span class="piece">Mobile</span><span class="piece">Web</span><span class="piece">Admin</span></div>
+              <a class="project-link" href="https://emporio-coisas-de-minas.vercel.app" target="_blank" rel="noopener">Ver projeto →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="browser-chrome"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">moppy-landing.vercel.app</span></div>
+          <div class="project-media"><img src="images/moppy.jpg" alt="Tela do site do Moppy, app de faxina sob demanda" loading="lazy"></div>
+          <div class="project-body">
+            <span class="project-type">Marketplace de serviços</span>
+            <h3>Moppy</h3>
+            <p class="desc">Conecta cliente e faxineira sob demanda em Itaú de Minas: preço fixo por tipo e tamanho do imóvel, cobrança no cartão na véspera do serviço, carteira digital pra faxineira e painel de aprovação, preços e disputas pro dono.</p>
+            <div class="tag-row">
+              <span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">Firebase</span><span class="tag">Asaas</span>
+            </div>
+            <div class="project-foot">
+              <div class="piece-badges"><span class="piece">Mobile</span><span class="piece">Admin</span><span class="piece">Landing</span></div>
+              <a class="project-link" href="https://moppy-landing.vercel.app" target="_blank" rel="noopener">Ver projeto →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="browser-chrome"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">sara-pastelaria-fogazza</span></div>
+          <div class="project-media"><img src="images/sara-banner.png" alt="Banner do cardápio digital Sara Pastelaria e Fougazza" loading="lazy"></div>
+          <div class="project-body">
+            <span class="project-type">Delivery · cardápio digital</span>
+            <h3>Sara Pastelaria &amp; Fougazza</h3>
+            <p class="desc">Cardápio digital próprio pra delivery — pedido direto pelo site, sem taxa de aplicativo de terceiro, com acompanhamento do pedido e painel de gestão pro estabelecimento.</p>
+            <div class="tag-row">
+              <span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Vercel</span>
+            </div>
+            <div class="project-foot">
+              <div class="piece-badges"><span class="piece">Site</span><span class="piece">Painel</span></div>
+              <span class="muted-state">Site em manutenção</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Serviços</p>
+        <h2>O que eu entrego</h2>
+        <p>Do site institucional simples ao sistema que roda o negócio inteiro por trás — cada entrega sai pronta pra usar, não só pronta pra parecer bonita.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card"><span class="service-num mono">01</span><h3>Criação de Sites</h3><p>Site institucional rápido, responsivo e pensado pra converter quem visita em cliente.</p></div>
+        <div class="service-card"><span class="service-num mono">02</span><h3>Landing Pages</h3><p>Página única, focada numa oferta só: captar contato, agendar ou vender direto.</p></div>
+        <div class="service-card"><span class="service-num mono">03</span><h3>Sistemas Web</h3><p>Painel sob medida pra gestão, agendamento, cobrança ou pedido — o que seu negócio precisar controlar.</p></div>
+        <div class="service-card"><span class="service-num mono">04</span><h3>Aplicativos Mobile</h3><p>App nativo pra Android e iOS a partir de uma única base de código, publicado nas lojas.</p></div>
+        <div class="service-card"><span class="service-num mono">05</span><h3>E-commerce</h3><p>Loja virtual completa: catálogo, carrinho, pedidos e pagamento integrados.</p></div>
+        <div class="service-card"><span class="service-num mono">06</span><h3>Painéis Administrativos</h3><p>Painel pra você tocar o negócio: aprovar, editar preço e acompanhar pedido em tempo real.</p></div>
+        <div class="service-card"><span class="service-num mono">07</span><h3>Sistemas Personalizados</h3><p>Quando o processo do seu negócio não cabe em nenhum sistema pronto, eu construo um do zero pra ele.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="processo" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Do papo inicial ao projeto no ar</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step"><span class="num mono">01</span><h3>Você me conta sua ideia</h3></div>
+        <div class="process-step"><span class="num mono">02</span><h3>Planejamos a solução</h3></div>
+        <div class="process-step"><span class="num mono">03</span><h3>Crio o design</h3></div>
+        <div class="process-step"><span class="num mono">04</span><h3>Desenvolvo o projeto</h3></div>
+        <div class="process-step"><span class="num mono">05</span><h3>Testo e ajusto</h3></div>
+        <div class="process-step"><span class="num mono">06</span><h3>Coloco seu projeto no ar</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tecnologias" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Tecnologias</p>
+        <h2>Stack que sustenta os projetos acima</h2>
+      </div>
+      <div class="tech-groups">
+        <div class="tech-group">
+          <h3>Mobile</h3>
+          <div class="tech-list">
+            <span class="tech-chip">React Native</span><span class="tech-chip">Expo</span><span class="tech-chip">Expo Router</span><span class="tech-chip">NativeWind</span>
+          </div>
+        </div>
+        <div class="tech-group">
+          <h3>Web</h3>
+          <div class="tech-list">
+            <span class="tech-chip">Next.js</span><span class="tech-chip">React</span><span class="tech-chip">TypeScript</span><span class="tech-chip">Tailwind CSS</span><span class="tech-chip">Framer Motion</span>
+          </div>
+        </div>
+        <div class="tech-group">
+          <h3>Backend</h3>
+          <div class="tech-list">
+            <span class="tech-chip">Firebase</span><span class="tech-chip">Firestore</span><span class="tech-chip">Firebase Auth</span><span class="tech-chip">Firebase Storage</span><span class="tech-chip">onSnapshot</span>
+          </div>
+        </div>
+        <div class="tech-group">
+          <h3>Deploy</h3>
+          <div class="tech-list">
+            <span class="tech-chip">Vercel</span><span class="tech-chip">EAS</span>
+          </div>
+        </div>
+        <div class="tech-group">
+          <h3>Pagamento &amp; mídia</h3>
+          <div class="tech-list">
+            <span class="tech-chip">Asaas</span><span class="tech-chip">Mercado Pago</span><span class="tech-chip">Cloudinary</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="section">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">Sobre mim</p>
+          <h2 style="font-size:clamp(1.7rem,2.4vw + 1rem,2.5rem); font-weight:700; margin-top:12px;">Jehu Neto</h2>
+        </div>
+        <div class="about-points">
+          <p class="about-lede">Sou desenvolvedor web e mobile. Trabalho <b>sozinho</b>, do primeiro protótipo ao deploy: interface, banco de dados, pagamento e o que mais o projeto precisar.</p>
+          <div class="about-point"><span class="dot"></span><p>Foco em <b style="color:var(--text)">soluções personalizadas</b> — cada negócio tem uma regra diferente, e o sistema tem que caber nela, não o contrário.</p></div>
+          <div class="about-point"><span class="dot"></span><p>Gosto de pegar a ideia de um negócio pequeno e transformar num <b style="color:var(--text)">produto digital de verdade</b>: simples pra quem compra, fácil de tocar pra quem vende.</p></div>
+          <div class="about-point"><span class="dot"></span><p>Do site institucional ao sistema de cobrança, cada entrega inclui <b style="color:var(--text)">o painel pra você tocar o negócio</b> depois que eu saio de cena.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="section section-alt">
+    <div class="wrap">
+      <div class="contact-card">
+        <p class="eyebrow">Contato</p>
+        <h2>Vamos tirar seu projeto do papel?</h2>
+        <a class="btn btn-primary" href="https://wa.me/5535998539441?text=Oi%20Jehu%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <div class="contact-links">
+          <span class="contact-chip" id="chip-whatsapp" onclick="copyChip(this,'+55 35 99853-9441')"><span><span class="label">WhatsApp</span><br>+55 35 99853-9441</span></span>
+          <a class="contact-chip" href="https://www.instagram.com/jehu_dev_e.commerce/" target="_blank" rel="noopener"><span><span class="label">Instagram</span><br>@jehu_dev_e.commerce</span></a>
+          <a class="contact-chip" href="https://github.com/jehuneto17-cell" target="_blank" rel="noopener"><span><span class="label">GitHub</span><br>jehuneto17-cell</span></a>
+          <span class="contact-chip" id="chip-email" onclick="copyChip(this,'jehuneto17@gmail.com')"><span><span class="label">E-mail</span><br>jehuneto17@gmail.com</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">JEHU<span style="color:var(--accent)"> Dev</span></div>
+        <div class="footer-role">Desenvolvedor Web &amp; Mobile</div>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#processo">Como funciona</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-inner">
+      <div class="footer-legal">© 2026 Jehu Neto — todos os direitos reservados</div>
+      <ul class="footer-nav">
+        <li><a href="https://www.instagram.com/jehu_dev_e.commerce/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://github.com/jehuneto17-cell" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function copyChip(el, text){
+    var original = el.innerHTML;
+    function done(ok){
+      el.querySelector('.label').textContent = ok ? 'Copiado!' : 'Copiar manualmente';
+      setTimeout(function(){ el.innerHTML = original; }, 1600);
+    }
+    try{
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(false); });
+    }catch(e){ done(false); }
+  }
+</script>
+</body>
+</html>
